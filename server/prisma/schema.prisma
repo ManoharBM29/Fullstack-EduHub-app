@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model AdminKey {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+
+  @@map("admin_keys")
+}
+
+model Section {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String?
+  content   String
+  order     Int      @default(0)
+  visible   Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("sections")
+}
+
+model Course {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String
+  imageUrl        String
+  category        String
+  instructorName  String
+  instructorImage String
+  content         String
+  createdAt       DateTime @default(now())
+
+  @@map("courses")
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  alt       String?
+  type      String   @default("image")
+  createdAt DateTime @default(now())
+
+  @@map("media")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@map("contact_messages")
+}
