@@ -1,7 +1,6 @@
 EduHub - Educational Platform
 A modern, dynamic educational platform built with React, Node.js, and PostgreSQL. Features a complete admin interface for non-technical users to manage content.
 
-https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=80
 
 🚀 Features
 🎓 Dynamic Course Catalog - Browse and search courses with detailed pages
